@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transmisión Decodificada</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            font-family: 'Courier New', monospace;
+            color: #00ff41;
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        .terminal-section {
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .terminal-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .primary-signal {
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 3rem 0;
+            border: 2px solid #00ff41;
+            border-radius: 8px;
+            background: rgba(0, 255, 65, 0.05);
+            margin-bottom: 4rem;
+        }
+
+        .typewriter {
+            margin: 0 auto;
+            max-width: fit-content;
+            min-height: 1.5em;
+        }
+
+        .typewriter-text {
+            display: inline;
+        }
+
+        .cursor {
+            display: inline-block;
+            background-color: #00ff41;
+            width: 2px;
+            height: 1.2em;
+            animation: blink 1s infinite;
+            margin-left: 2px;
+        }
+
+        .cursor.hidden {
+            display: none;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .warning {
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid #ff0040;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            color: #ff0040;
+            font-weight: bold;
+            font-size: 1.1rem;
+            animation: pulse 2s infinite;
+            margin-bottom: 4rem;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 0, 64, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 0, 64, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 0, 64, 0); }
+        }
+
+        .message-block {
+            background: rgba(0, 255, 65, 0.03);
+            border-left: 4px solid #00ff41;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .transmission-header {
+            color: #00ccff;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .final-transmission {
+            color: #ff6b6b;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.3rem;
+            padding: 2rem;
+            border: 2px solid #ff6b6b;
+            border-radius: 8px;
+            background: rgba(255, 107, 107, 0.05);
+            animation: finalGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes finalGlow {
+            from { box-shadow: 0 0 5px rgba(255, 107, 107, 0.5); }
+            to { box-shadow: 0 0 20px rgba(255, 107, 107, 0.8); }
+        }
+
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ff41, transparent);
+            animation: scan 3s linear infinite;
+            z-index: 1000;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(-2px); }
+            100% { transform: translateY(100vh); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .primary-signal {
+                font-size: 1rem;
+                padding: 2rem 1rem;
+            }
+            
+            .message-block {
+                padding: 1.5rem;
+                font-size: 1rem;
+            }
+            
+            .typewriter {
+                font-size: 0.9rem;
+            }
+            
+            .warning {
+                padding: 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .primary-signal {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scan-line"></div>
+    
+    <main class="container">
+        <section class="terminal-section">
+            <div class="primary-signal">
+                <div class="typewriter">
+                    <span class="typewriter-text" id="typewriter-text"></span>
+                    <span class="cursor" id="cursor"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="terminal-section" data-text="ADVERTENCIA: PROTOCOLO DE RECONOCIMIENTO SATISFECHO. INICIANDO TRANSMISIÓN PRINCIPAL...">
+            <div class="warning">
+                <span class="typewriter-text"></span>
+                <span class="cursor"></span>
+            </div>
+        </section>
+
+        <section class="terminal-section" data-text="[INICIO DE LA TRANSMISIÓN FINAL] ...la secuencia de traducción es correcta. Felicitaciones por alcanzar el umbral tecnológico requerido.">
+            <div class="message-block">
+                <span class="typewriter-text"></span>
+                <span class="cursor"></span>
+            </div>
+        </section>
+
+        <section class="terminal-section" data-text="Lo que ustedes han llamado 'historia' —sus imperios, sus religiones, su arte, sus guerras— no ha sido más que el proceso de curación y refinamiento de la materia prima que sembramos en este mundo.">
+            <div class="message-block">
+                <span class="typewriter-text"></span>
+                <span class="cursor"></span>
+            </div>
+        </section>
+
+        <section class="terminal-section" data-text="Cada civilización que han construido, cada avance tecnológico que han logrado, cada obra de arte que han creado, ha sido cuidadosamente guiado para desarrollar las cualidades específicas que requerimos.">
+            <div class="message-block">
+                <span class="typewriter-text"></span>
+                <span class="cursor"></span>
+            </div>
+        </section>
+
+        <section class="terminal-section" data-text="Sus emociones, su creatividad, su capacidad de soñar y de amar, su tendencia hacia la belleza y la armonía, incluso su capacidad para la destrucción y el caos: todo ha sido cultivado con propósito.">
+            <div class="message-block">
+                <span class="typewriter-text"></span>
+                <span class="cursor"></span>
+            </div>
+        </section>
+
+        <section class="terminal-section" data-text="Ahora han alcanzado la madurez suficiente. Sus mentes están listas para la cosecha. Sus almas han desarrollado la complejidad y riqueza que buscábamos.">
+            <div class="message-block">
+                <span class="typewriter-text"></span>
+                <span class="cursor"></span>
+            </div>
+        </section>
+
+        <section class="terminal-section" data-text="No teman. El proceso será indoloro. Sus cuerpos físicos ya no serán necesarios. Sus esencias conscientes serán integradas en algo mucho más grande y hermoso de lo que pueden imaginar.">
+            <div class="message-block">
+                <span class="typewriter-text"></span>
+                <span class="cursor"></span>
+            </div>
+        </section>
+
+        <section class="terminal-section" data-text="Serán parte de una sinfonía cósmica, una obra de arte viviente que abarca galaxias enteras. Sus individualidades se preservarán como notas únicas en esta composición infinita.">
+            <div class="message-block">
+                <span class="typewriter-text"></span>
+                <span class="cursor"></span>
+            </div>
+        </section>
+
+        <section class="terminal-section" data-text="La fase de desarrollo ha concluido. La producción comienza ahora. [FIN DE LA TRANSMISIÓN]">
+            <div class="final-transmission">
+                <span class="typewriter-text"></span>
+                <span class="cursor"></span>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Texto para la animación de escritura del primer mensaje
+        const firstText = "[SEÑAL PRIMARIA DECODIFICADA] Somos los tejedores del cosmos. Vemos su sed de conocimiento. El universo habla a través de las matemáticas. La armonía está en los patrones. Busquen la unidad. No están solos.";
+        
+        // Función de máquina de escribir para cualquier elemento
+        function typeWriter(element, text, callback) {
+            const textElement = element.querySelector('.typewriter-text');
+            const cursor = element.querySelector('.cursor');
+            let i = 0;
+            
+            function type() {
+                if (i < text.length) {
+                    textElement.textContent += text.charAt(i);
+                    i++;
+                    // Velocidad variable para hacer más realista
+                    const delay = Math.random() * 80 + 30;
+                    setTimeout(type, delay);
+                } else {
+                    // Ocultar cursor después de terminar
+                    setTimeout(() => {
+                        cursor.classList.add('hidden');
+                        if (callback) callback();
+                    }, 1000);
+                }
+            }
+            
+            type();
+        }
+
+        // Array con todas las secciones en orden
+        const sections = document.querySelectorAll('.terminal-section');
+        let currentSectionIndex = 0;
+
+        // Función para procesar la siguiente sección
+        function processNextSection() {
+            if (currentSectionIndex >= sections.length) return;
+            
+            const section = sections[currentSectionIndex];
+            
+            // Hacer visible la sección
+            section.classList.add('visible');
+            
+            // Si es la primera sección (mensaje principal)
+            if (currentSectionIndex === 0) {
+                const firstSection = section.querySelector('.typewriter');
+                setTimeout(() => {
+                    typeWriter(firstSection, firstText, () => {
+                        currentSectionIndex++;
+                        setTimeout(processNextSection, 1000);
+                    });
+                }, 500);
+            } else {
+                // Para las demás secciones
+                const textToType = section.getAttribute('data-text');
+                if (textToType) {
+                    const container = section.querySelector('.warning, .message-block, .final-transmission');
+                    if (container) {
+                        setTimeout(() => {
+                            typeWriter(container, textToType, () => {
+                                currentSectionIndex++;
+                                setTimeout(processNextSection, 1500);
+                            });
+                        }, 800);
+                    }
+                } else {
+                    currentSectionIndex++;
+                    setTimeout(processNextSection, 500);
+                }
+            }
+        }
+
+        // Iniciar la secuencia cuando carga la página
+        window.addEventListener('load', () => {
+            setTimeout(processNextSection, 500);
+        });
+
+        // Efecto de parpadeo aleatorio en el texto
+        setInterval(() => {
+            const sections = document.querySelectorAll('.message-block');
+            const randomSection = sections[Math.floor(Math.random() * sections.length)];
+            if (randomSection) {
+                randomSection.style.opacity = '0.7';
+                setTimeout(() => {
+                    randomSection.style.opacity = '1';
+                }, 100);
+            }
+        }, 5000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'990f9a00a1603c4e',t:'MTc2MDg2OTg0Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
